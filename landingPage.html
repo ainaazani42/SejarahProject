@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsip Pemikiran Bangsa — Museum Digital</title>
+    <style>
+        :root {
+            --bg: #0d0d0d;
+            --surface: #161616;
+            --border: #282828;
+            --text: #f0ead6;
+            --sub: #8a7f6a;
+            --gold: #c8a951;
+            --gold-bg: rgba(200, 169, 81, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body {
+            font-family: 'Georgia', serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(13,13,13,0.8), rgba(13,13,13,0.8)), 
+                       url("./mejaBundar.jpeg") center/cover;
+            padding: 20px;
+        }
+
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); color: var(--gold); margin-bottom: 15px; }
+        .hero p { max-width: 600px; color: var(--sub); font-size: 1.2rem; margin-bottom: 30px; }
+
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
+        .filter-group { 
+            display: flex; 
+            justify-content: center; 
+            gap: 10px; 
+            margin-bottom: 40px; 
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--sub);
+            padding: 8px 24px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: var(--gold-bg);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .pahlawan-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .pahlawan-card:hover { transform: translateY(-10px); border-color: var(--gold); }
+        .pahlawan-img { width: 100%; height: 350px; object-fit: cover; filter: grayscale(100%) sepia(20%); }
+        .pahlawan-info { padding: 20px; }
+        .pahlawan-info h3 { color: var(--gold); margin-bottom: 5px; }
+
+     
+        .quote-section {
+            background: var(--surface);
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .carousel-container { max-width: 800px; margin: 0 auto; position: relative; overflow: hidden; }
+        .quote-slide { display: none; padding: 40px; }
+        .quote-slide.active { display: block; animation: fadeIn 0.8s; }
+        .quote-text { font-size: 1.8rem; font-style: italic; margin-bottom: 20px; }
+        .quote-author { color: var(--gold); letter-spacing: 2px; }
+
+        /* BUTTONS & FOOTER */
+        .btn {
+            padding: 12px 35px;
+            background: var(--gold);
+            color: black;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        footer {
+            padding: 60px 20px;
+            background: #050505;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-links { margin-bottom: 20px; }
+        .footer-links a { color: var(--sub); margin: 0 15px; text-decoration: none; font-size: 0.9rem; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HERO SECTION -->
+    <header class="hero">
+        <p style="letter-spacing: 5px; color: var(--gold); margin-bottom: 10px;">PROYEK MEMORI</p>
+        <h1>Arsip Pemikiran Bangsa</h1>
+        <p>Menelusuri jejak intelektual dan api semangat para pendiri bangsa Indonesia.</p>
+        <a href="#galeri" class="btn">Mulai Penjelajahan</a>
+    </header>
+
+    <!-- 2. GALERI PAHLAWAN -->
+    <section class="container" id="galeri">
+        <div class="filter-group">
+            <button class="filter-btn active" onclick="filterTokoh('semua')">Semua</button>
+            <button class="filter-btn" onclick="filterTokoh('politik')">Politik</button>
+            <button class="filter-btn" onclick="filterTokoh('militer')">Militer</button>
+            <button class="filter-btn" onclick="filterTokoh('sastra')">Sastra</button>
+        </div>
+
+        <div class="gallery-grid" id="pahlawan-grid">
+            <!-- Data akan masuk lewat JavaScript -->
+        </div>
+    </section>
+
+    <!-- 3. RUANG GAGASAN -->
+    <section class="quote-section">
+        <div class="carousel-container" id="quote-carousel">
+            <!-- Data Quote lewat JavaScript -->
+        </div>
+    </section>
+
+    <!-- 4. FOOTER -->
+    <footer>
+        <div class="footer-links">
+            <a href="#">Home</a>
+            <a href="#galeri">Galeri</a>
+            <a href="#">Tentang Kami</a>
+        </div>
+        <p style="color: var(--sub); font-size: 0.8rem;">&copy; 2026 Arsip Pemikiran Bangsa. Dibuat dengan semangat 1945.</p>
+    </footer>
+
+    <script>
+        const pahlawanData = [
+            { name: "Tan Malaka", cat: "politik", img: "https://upload.wikimedia.org/wikipedia/commons/b/b3/Tan_Malaka_1920.jpg", bio: "Bapak Republik yang bergerilya dalam sunyi." },
+            { name: "Jenderal Sudirman", cat: "militer", img: "https://upload.wikimedia.org/wikipedia/commons/e/ee/Sudirman.jpg", bio: "Memimpin gerilya meski dalam raga yang sakit." },
+            { name: "Pramoedya Ananta Toer", cat: "sastra", img: "https://upload.wikimedia.org/wikipedia/commons/3/30/Pramoedya_Ananta_Toer.jpg", bio: "Melawan melalui sastra dari balik jeruji." },
+            { name: "Moh. Hatta", cat: "politik", img: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Mohammad_Hatta_1950.jpg", bio: "Bapak Koperasi dan peletak dasar diplomasi Indonesia." }
+        ];
+
+        const quotes = [
+            { text: "Ingatlah! Bahwa dari dalam kubur, suara saya akan lebih keras daripada dari atas bumi.", author: "Tan Malaka" },
+            { text: "Satu-satunya pertahanan kita yang hakiki adalah menyerang.", author: "Jenderal Sudirman" },
+            { text: "Dalam hidup kita, cuma satu yang kita punya, yaitu keberanian. Kalau tidak punya itu, apa harga hidup kita?", author: "Pramoedya Ananta Toer" }
+        ];
+
+        function renderGallery(filter = 'semua') {
+            const grid = document.getElementById('pahlawan-grid');
+            grid.innerHTML = pahlawanData
+                .filter(p => filter === 'semua' || p.cat === filter)
+                .map(p => `
+                    <div class="pahlawan-card">
+                        <img src="${p.img}" class="pahlawan-img" alt="${p.name}">
+                        <div class="pahlawan-info">
+                            <h3>${p.name}</h3>
+                            <p style="color: var(--sub); font-size: 0.9rem;">${p.bio}</p>
+                        </div>
+                    </div>
+                `).join('');
+        }
+
+        function renderQuotes() {
+            const carousel = document.getElementById('quote-carousel');
+            carousel.innerHTML = quotes.map((q, i) => `
+                <div class="quote-slide ${i === 0 ? 'active' : ''}">
+                    <p class="quote-text">"${q.text}"</p>
+                    <p class="quote-author">— ${q.author}</p>
+                </div>
+            `).join('');
+        }
+
+        // Filter Logic
+        function filterTokoh(cat) {
+            renderGallery(cat);
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.innerText.toLowerCase() === cat);
+            });
+        }
+
+        // Carousel Logic
+        let currentQuote = 0;
+        function cycleQuotes() {
+            const slides = document.querySelectorAll('.quote-slide');
+            slides[currentQuote].classList.remove('active');
+            currentQuote = (currentQuote + 1) % slides.length;
+            slides[currentQuote].classList.add('active');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGallery();
+            renderQuotes();
+            setInterval(cycleQuotes, 5000);
+        });
+    </script>
+</body>
+</html>
